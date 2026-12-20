@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,14 +13,14 @@
 body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px}
 .profile{display:flex;align-items:center;gap:12px}
-.profile img{width:52px;height:52px;border-radius:50%;border:2px solid #ffcc00;object-fit:cover}
+.profile img{width:52px;height:52px;border-radius:50%;border:2px solid #ffcc00;object-fit:cover;background:#ffcc00;cursor:pointer}
 .profile small{color:#aaa;font-size:13px}
-.profile b{font-size:19px}
+.profile b{font-size:19px;cursor:pointer}
 .bell{width:42px;height:42px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
-.hero{margin:0 20px;background:linear-gradient(135deg,#ffcc00,#ff8c00);border-radius:20px;padding:22px;color:#000;text-align:left}
+.hero{margin:0 20px;background:linear-gradient(135deg,#ffcc00,#ff8c00);border-radius:20px;padding:22px;color:#000}
 .hero h2{font-size:24px;line-height:1.3}
 .hero p{margin:8px 0 14px;font-size:14px}
-.hero button{background:#000;color:#ffcc00;border:none;padding:11px 22px;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero button{background:#000;color:#ffcc00;border:none;padding:11px 22px;border-radius:25px;font-weight:bold}
 .stats{display:flex;gap:12px;padding:20px}
 .stat{flex:1;background:#1a1a1a;border-radius:16px;padding:15px;text-align:center}
 .stat b{font-size:22px;color:#ffcc00;display:block}
@@ -32,7 +32,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:#1a1a1a;border-radius:16px;overflow:hidden}
 .card img{width:100%;height:110px;object-fit:cover}
-.card div{padding:12px;text-align:left}
+.card div{padding:12px}
 .card b{font-size:15px}
 .card p{font-size:12px;color:#aaa;margin:4px 0}
 .card span{font-size:12px;color:#ffcc00}
@@ -42,16 +42,14 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #222;font-size:22px}
 .nav span{cursor:pointer;padding:5px 15px;border-radius:20px}
 .nav .active{color:#ffcc00;background:#222}
-.page{display:none;padding:20px}
-.page.active-page{display:block}
 </style>
 </head>
 <body>
-<div id="homePage">
 <div class="top" id="profileSec">
 <div class="profile">
-<img src="icon.png">
-<div><small>Good Morning 👋</small><br><b>Yassin</b></div>
+<img id="profileImg" src="icon.png" onclick="document.getElementById('fileInput').click()">
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+<div><small>Good Morning 👋</small><br><b id="profileName" onclick="changeName()">Yassin</b></div>
 </div>
 <div class="bell">🔔</div>
 </div>
@@ -62,7 +60,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <button onclick="alert('💪 يلا نبدأ تمرين جديد!')">Start Workout ▶</button>
 </div>
 
-<div class="stats">
+<div class="stats" id="statsSec">
 <div class="stat"><b>8,450</b><span>Steps</span><br><small>▲ 12%</small></div>
 <div class="stat"><b>420</b><span>Kcal Burned</span><br><small>▲ 8%</small></div>
 <div class="stat"><b>5</b><span>Training Days</span><br><small>This Week</small></div>
@@ -97,61 +95,38 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <p style="font-size:13px;color:#aaa">Calories - 420 / 600 kcal</p>
 <div class="bar"><i style="width:70%"></i></div>
 </div>
-</div>
-
-<div id="calendarPage" class="page">
-<h2>📅 Classes Calendar</h2>
-<p style="color:#aaa;margin:10px 0">كل الكلاسات بتاعتك هنا</p>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600"><div><b>CrossFit</b><p>Today • 10:00 AM</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600"><div><b>Strength</b><p>Today • 2:00 PM</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"><div><b>Full Body</b><p>Tomorrow • 9:00 AM</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600"><div><b>HIIT</b><p>Tomorrow • 6:00 PM</p></div></div>
-</div>
-</div>
-
-<div id="statsPage" class="page">
-<h2>📊 My Stats</h2>
-<div class="stats">
-<div class="stat"><b>8,450</b><span>Steps</span></div>
-<div class="stat"><b>420</b><span>Kcal</span></div>
-<div class="stat"><b>5</b><span>Days</span></div>
-</div>
-<div class="goals">
-<h3>🎯 Today's Goals</h3>
-<p style="font-size:13px;color:#aaa">Workout Progress - 75%</p>
-<div class="bar"><i style="width:75%"></i></div>
-<p style="font-size:13px;color:#aaa">Calories - 420 / 600 kcal</p>
-<div class="bar"><i style="width:70%"></i></div>
-</div>
-</div>
-
-<div id="profilePage" class="page">
-<div style="text-align:center;padding:20px 0">
-<img src="icon.png" style="width:90px;height:90px;border-radius:50%;border:3px solid #ffcc00;object-fit:cover">
-<h2 style="margin:10px 0">Yassin</h2>
-<p style="color:#aaa">Member - LIFE GYM 💪</p>
-</div>
-<div class="goals"><p>🏋️ Total Workouts: 24</p><br><p>🔥 Streak: 5 Days</p><br><p>⭐ Level: Pro</p></div>
-</div>
 
 <div class="nav">
-<span class="active" onclick="showPage('home',this)">🏠</span>
-<span onclick="showPage('calendar',this)">📅</span>
+<span class="active" onclick="goTo('profileSec',this)">🏠</span>
+<span onclick="goTo('classesSec',this)">📅</span>
 <span onclick="alert('💪 يلا نبدأ تمرين جديد!')">➕</span>
-<span onclick="showPage('stats',this)">📊</span>
-<span onclick="showPage('profile',this)">👤</span>
+<span onclick="goTo('statsSec',this)">📊</span>
+<span onclick="goTo('profileSec',this)">👤</span>
 </div>
 
 <script>
-function showPage(name, el){
-  document.getElementById('homePage').style.display = name==='home' ? 'block' : 'none';
-  document.getElementById('calendarPage').classList.toggle('active-page', name==='calendar');
-  document.getElementById('statsPage').classList.toggle('active-page', name==='stats');
-  document.getElementById('profilePage').classList.toggle('active-page', name==='profile');
+// استرجاع البروفايل المحفوظ
+if(localStorage.getItem('myPic')) document.getElementById('profileImg').src = localStorage.getItem('myPic');
+if(localStorage.getItem('myName')) document.getElementById('profileName').innerText = localStorage.getItem('myName');
+
+document.getElementById('fileInput').onchange = function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    document.getElementById('profileImg').src = ev.target.result;
+    localStorage.setItem('myPic', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+};
+function changeName(){
+  const n = prompt('اكتب اسمك الجديد:', document.getElementById('profileName').innerText);
+  if(n){ document.getElementById('profileName').innerText = n; localStorage.setItem('myName', n); }
+}
+function goTo(id, el){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
   document.querySelectorAll('.nav span').forEach(s=>s.classList.remove('active'));
   if(el) el.classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
 }
 </script>
 </body>
