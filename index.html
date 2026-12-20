@@ -10,78 +10,92 @@
 <meta name="theme-color" content="#ffcc00">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;text-align:center}
-header{padding:20px;background:#111;border-bottom:3px solid #ffcc00}
-header img{width:110px;height:110px;border-radius:50%;border:3px solid #ffcc00;object-fit:cover}
-header h1{color:#ffcc00;font-size:38px;margin:10px 0 5px}
-header p{color:#ccc}
-.hero{padding:50px 20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200');background-size:cover;background-position:center}
-.hero h2{font-size:32px;color:#ffcc00;margin-bottom:10px}
-.hero p{font-size:18px;margin-bottom:20px}
-.btn{display:inline-block;background:#ffcc00;color:#000;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;text-decoration:none}
-section{padding:35px 20px}
-h2{color:#ffcc00;margin-bottom:20px;font-size:26px}
-.cards{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:20px;width:300px}
-.card h3{color:#ffcc00;margin-bottom:8px}
-.card p{color:#ddd;line-height:1.6}
-.price{font-size:30px;color:#ffcc00;font-weight:bold;margin:10px 0}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
-button{width:100%;background:#ffcc00;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:18px;cursor:pointer}
-footer{padding:20px;background:#111;color:#888}
-.wa{position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold}
+body{background:#0a0a0a;color:#fff;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px}
+.profile{display:flex;align-items:center;gap:12px}
+.profile img{width:52px;height:52px;border-radius:50%;border:2px solid #ffcc00;object-fit:cover}
+.profile small{color:#aaa;font-size:13px}
+.profile b{font-size:19px}
+.bell{width:42px;height:42px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.hero{margin:0 20px;background:linear-gradient(135deg,#ffcc00,#ff8c00);border-radius:20px;padding:22px;color:#000;text-align:left}
+.hero h2{font-size:24px;line-height:1.3}
+.hero p{margin:8px 0 14px;font-size:14px}
+.hero button{background:#000;color:#ffcc00;border:none;padding:11px 22px;border-radius:25px;font-weight:bold}
+.stats{display:flex;gap:12px;padding:20px}
+.stat{flex:1;background:#1a1a1a;border-radius:16px;padding:15px;text-align:center}
+.stat b{font-size:22px;color:#ffcc00;display:block}
+.stat span{font-size:12px;color:#aaa}
+.stat small{color:#4ade80;font-size:12px}
+.section{padding:0 20px}
+.section h3{margin:15px 0;display:flex;justify-content:space-between}
+.section h3 a{color:#ffcc00;font-size:13px;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1a1a1a;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:110px;object-fit:cover}
+.card div{padding:12px;text-align:left}
+.card b{font-size:15px}
+.card p{font-size:12px;color:#aaa;margin:4px 0}
+.card span{font-size:12px;color:#ffcc00}
+.goals{background:#1a1a1a;border-radius:16px;padding:16px;margin:20px}
+.bar{height:8px;background:#333;border-radius:10px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffcc00;border-radius:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #222;font-size:22px}
+.nav .active{color:#ffcc00}
 </style>
 </head>
 <body>
-<header>
-<img src="icon.png" alt="LIFE GYM">
-<h1>LIFE GYM</h1>
-<p>💪 غير حياتك .. ابدأ النهاردة</p>
-</header>
+<div class="top">
+<div class="profile">
+<img src="icon.png">
+<div><small>Good Morning 👋</small><br><b>Yassin</b></div>
+</div>
+<div class="bell">🔔</div>
+</div>
 
 <div class="hero">
-<h2>اقوى جيم في منطقتك 🔥</h2>
-<p>اجهزة حديثة - مدربين محترفين - متابعة يومية</p>
-<a class="btn" href="#join">اشترك دلوقتي</a>
+<h2>Train Hard.<br>Live Strong.</h2>
+<p>Your fitness journey starts here 💪</p>
+<button>Start Workout ▶</button>
 </div>
 
-<section>
-<h2>🏋️ اشتراكاتنا</h2>
-<div class="cards">
-<div class="card"><h3>شهري</h3><div class="price">300 ج</div><p>شهر كامل<br>كل الاجهزة<br>غرفة ساونا</p></div>
-<div class="card"><h3>3 شهور 🔥</h3><div class="price">750 ج</div><p>3 شهور كاملة<br>متابعة مع مدرب<br>نظام غذائي مجاني</p></div>
-<div class="card"><h3>سنوي</h3><div class="price">2500 ج</div><p>سنة كاملة<br>كل المميزات<br>شهر مجانا</p></div>
+<div class="stats">
+<div class="stat"><b>8,450</b><span>Steps</span><br><small>▲ 12%</small></div>
+<div class="stat"><b>420</b><span>Kcal Burned</span><br><small>▲ 8%</small></div>
+<div class="stat"><b>5</b><span>Training Days</span><br><small>This Week</small></div>
 </div>
-</section>
 
-<section>
-<h2>🕒 مواعيدنا</h2>
-<div class="cards">
-<div class="card"><h3>كل يوم</h3><p>من 8 صباحا لـ 12 بليل<br>الجمعة من 3 العصر</p></div>
-<div class="card"><h3>كلاسات</h3><p>زومبا - كارديو - حديد<br>يوجا - كروس فيت</p></div>
+<div class="section">
+<h3>Upcoming Classes <a href="#">See All</a></h3>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600">
+<div><b>CrossFit</b><p>Today • 10:00 AM</p><span>Coach Ahmed • 45 min</span></div>
 </div>
-</section>
-
-<section id="join">
-<h2>📝 اشترك دلوقتي</h2>
-<div class="card" style="margin:auto">
-<input id="name" placeholder="اسمك">
-<input id="phone" placeholder="رقم موبايلك">
-<select id="plan"><option>شهري - 300 ج</option><option>3 شهور - 750 ج</option><option>سنوي - 2500 ج</option></select>
-<button onclick="join()">احجز اشتراكي 💪</button>
-<p id="msg" style="margin-top:10px;color:#ffcc00"></p>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600">
+<div><b>Strength Training</b><p>Today • 2:00 PM</p><span>Coach Omar • 60 min</span></div>
 </div>
-</section>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600">
+<div><b>Full Body Workout</b><p>Tomorrow • 9:00 AM</p><span>Coach Sara • 50 min</span></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600">
+<div><b>HIIT Cardio</b><p>Tomorrow • 6:00 PM</p><span>Coach Ali • 30 min</span></div>
+</div>
+</div>
+</div>
 
-<footer>LIFE GYM © 2026 - كل الحقوق محفوظة</footer>
-<a class="wa" href="https://wa.me/201000000000">واتساب 📱</a>
-<script>
-function join(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('plan').value;
-if(!n){document.getElementById('msg').innerText='اكتب اسمك الاول 👌';return}
-document.getElementById('msg').innerText='تم يا '+n+' 🔥 اخترت '+p+' - هنكلمك قريب';
-}
-</script>
+<div class="goals">
+<h3>🎯 Today's Goals</h3>
+<p style="font-size:13px;color:#aaa">Workout Progress - 75%</p>
+<div class="bar"><i style="width:75%"></i></div>
+<p style="font-size:13px;color:#aaa">Calories - 420 / 600 kcal</p>
+<div class="bar"><i style="width:70%"></i></div>
+</div>
+
+<div class="nav">
+<span class="active">🏠</span><span>📅</span><span>➕</span><span>📊</span><span>👤</span>
+</div>
 </body>
 </html>
