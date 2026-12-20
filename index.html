@@ -1,94 +1,97 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Life Gym</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFE GYM</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui;background:#000;color:#fff;padding-bottom:80px}
-header{background:#0a0a0a;text-align:center;padding:12px;border-bottom:1px solid #222;position:sticky;top:0;z-index:20}
-header h1{color:#FFD700;font-size:22px}header p{color:#aaa;font-size:12px}
-.card{background:#111;border-radius:16px;padding:14px;margin:12px;border:1px solid #222}
-.login-card{background:#111;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:12px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:none;background:#222;color:#fff;font-size:15px;margin:6px 0}
-button{background:#FFD700;color:#000;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer;width:100%}
-button.small{width:auto;padding:7px 12px;font-size:13px}
-.hero{background:#FF6B00;border-radius:16px;padding:16px;margin:12px;position:relative;overflow:hidden}
-.hero h2{font-size:26px;line-height:1.2}.hero small{background:#fff;color:#000;padding:6px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:10px}
-.stats{display:flex;gap:10px;margin:0 12px}.stat{flex:1;background:#111;border-radius:14px;padding:12px;text-align:center;border:1px solid #222}.stat b{font-size:20px}.stat span{color:#aaa;font-size:12px}.stat button{padding:6px;margin-top:6px}
-.cal-box{border:1px solid #FFD700;border-radius:14px;padding:12px;margin:12px;background:#111}
-.cal-box h3{text-align:center}.cal-box p{text-align:center;color:#aaa;font-size:13px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{background:#222;padding:8px 10px;border-radius:20px;font-size:13px}
-.ai-box{background:#7C3AED;border-radius:16px;padding:16px;margin:12px}.ai-box button{background:#fff;color:#000;width:auto;padding:8px 14px;border-radius:20px}
-.food-box{background:#FFD700;color:#000;border-radius:16px;padding:16px;margin:12px}.food-box b{font-size:18px}
-.plans{display:flex;gap:10px;margin:0 12px}.plan{flex:1;background:#111;border-radius:14px;padding:12px;text-align:center;border:1px solid #222}.plan b{font-size:14px}
-.post{background:#222;border-radius:12px;padding:10px;margin:10px 0}.post b{color:#FFD700}.post img{width:100%;border-radius:10px;margin-top:8px}
-.msg{background:#222;padding:9px;border-radius:10px;margin:6px 0}.msg b{color:#FFD700}
-.member{display:flex;justify-content:space-between;align-items:center;background:#222;padding:10px;border-radius:10px;margin:6px 0}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:8px;z-index:30}.tabs button{flex:1;background:transparent;color:#888;font-size:12px}.tabs button.active{color:#FFD700}
-.hidden{display:none}#chatBox{height:320px;overflow-y:auto}
-.badge{background:#FFD700;color:#000;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.flex{display:flex;gap:8px;align-items:center}
-</style>
-</head>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui;background:#000;color:#fff;padding-bottom:85px}
+button{cursor:pointer;border:none}input,textarea{width:100%;padding:12px;border-radius:10px;border:none;background:#1c1c1c;color:#fff;margin:6px 0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.logo{font-weight:900;font-size:24px;letter-spacing:1px;line-height:.9}.logo span{color:#FF6B00;font-size:12px;letter-spacing:4px}
+.iconbtn{background:#1c1c1c;width:42px;height:42px;border-radius:50%;color:#fff;font-size:18px}
+.card{background:#121212;border:1px solid #222;border-radius:16px;padding:14px;margin:12px}
+.hero{background:linear-gradient(90deg,#FF6B00,#FF8A00);border-radius:16px;padding:16px;margin:12px;display:flex;gap:10px;align-items:center}.hero h2{font-size:28px;line-height:1}.hero p{font-size:13px;opacity:.9}.hero button{background:#fff;color:#000;padding:10px 14px;border-radius:20px;font-weight:800;margin-top:10px}
+.stats{display:flex;gap:10px;padding:0 12px}.stat{flex:1;background:#121212;border-radius:14px;padding:12px;border:1px solid #222}.stat b{font-size:22px}.stat small{color:#999}
+.ai{background:linear-gradient(90deg,#6D28D9,#A855F7);border-radius:16px;padding:14px;margin:12px;display:flex;justify-content:space-between;align-items:center}.ai button{background:#fff;color:#000;padding:8px 12px;border-radius:20px;font-weight:800;margin-top:8px}
+.food{background:#FFC107;color:#000;border-radius:16px;padding:14px;margin:12px;display:flex;justify-content:space-between;align-items:center}.food button{background:#000;color:#fff;padding:8px 12px;border-radius:20px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.plan{background:#121212;border-radius:14px;padding:12px;border:1px solid #222}.plan.pop{border:2px solid #FF6B00}
+.wa{background:#25D366;color:#fff;border-radius:14px;padding:12px;margin:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.post{background:#1c1c1c;border-radius:12px;padding:10px;margin:10px 0}.post b{color:#FFD700}.post img{width:100%;border-radius:10px;margin-top:8px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #222;padding:8px 0;z-index:50}.tabs button{flex:1;background:none;color:#888;font-size:12px}.tabs button.active{color:#FF6B00}
+.hidden{display:none}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FF6B00}
+.bar{height:10px;background:#222;border-radius:20px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#FF3D00,#FF8A00)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid3 img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.member{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1a1a1a}.member img{width:44px;height:44px;border-radius:50%;object-fit:cover}.follow{background:#222;color:#fff;padding:8px 14px;border-radius:20px}.following{background:#FF6B00;color:#fff;padding:8px 14px;border-radius:20px}
+.msg{background:#1c1c1c;padding:9px;border-radius:10px;margin:6px 0}.msg b{color:#FFD700}
+.bigbtn{background:#FF6B00;color:#fff;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px}
+.greenbtn{background:#7CFF00;color:#000;width:100%;padding:14px;border-radius:12px;font-weight:900;font-size:16px}
+.flex{display:flex;gap:10px;align-items:center}.small{padding:7px 10px;border-radius:8px;font-size:13px}
+</style></head>
 <body>
-<header><h1>Life Gym 💪</h1><p>كل الناس متوصلة ببعض - شات + بوستات + متابعة</p></header>
 
-<div id="loginCard" class="login-card">
-<h3 style="text-align:center">ادخل اسمك عشان تدخل</h3>
-<input id="myName" placeholder="مثال: ياسين">
-<input id="myGoal" placeholder="هدفك؟ مثال: 75 كجم - عايز اخس">
-<button onclick="login()">دخول التطبيق 🚀</button>
-</div>
+<!-- LOGIN -->
+<div id="loginCard" class="card" style="margin-top:60px;text-align:center">
+<h1 style="color:#FF6B00;font-size:32px">LIFE GYM</h1><p style="color:#aaa">ادخل عشان تدخل التطبيق</p>
+<input id="myName" placeholder="اسمك - مثال: Yassin"><input id="myGoal" placeholder="هدفك - مثال: 75 كجم - عايز اخس">
+<input id="myCity" placeholder="مدينتك - مثال: Dubai, UAE">
+<button class="bigbtn" onclick="login()">دخول 🚀</button></div>
 
 <div id="app" class="hidden">
+
 <!-- HOME -->
 <div id="tab-home">
-<div class="card"><div class="flex" style="justify-content:space-between"><div><span>🌤 Good Morning</span><h2 id="helloName">Yassin</h2></div><div style="font-size:32px">🏋️</div></div></div>
-<div class="hero"><small>LIFE GYM 💪</small><h2>Your Fitness<br>Journey Starts</h2><small style="background:#fff">Start Workout →</small></div>
-<div class="stats">
-<div class="stat"><span>🔥</span><br><b id="kcalVal">0</b><br><span>Kcal</span></div>
-<div class="stat"><span>👟</span><br><b>0</b><br><span>Steps</span><br><button class="small" style="background:#FF6B00;color:#fff">1000+</button></div>
-<div class="stat"><span>💧</span><br><b id="waterVal">0L</b><br><span>Water</span><br><button class="small" style="background:#2196F3;color:#fff" onclick="addWater()">+ كوباية</button></div>
-</div>
-
-<div class="cal-box">
-<h3>🍎 سعراتك على حسب وزنك</h3>
-<p>وزنك: <b id="weightTxt">75</b> كجم - هدفك: <b id="goalTxt">عايز اخس</b></p>
-<p style="color:#4CAF50;font-weight:800">المفروض تاكل: <span id="needCal">1650</span> - كلت: <span id="eatCal">0</span> - فاضل: <span id="leftCal">1650</span></p>
-<p style="font-size:12px">الـ AI بيحسبها من وزنك - مش رقم ثابت</p>
-<input id="foodInput" placeholder="اكتب اكلة - مثال: بيضة">
-<button style="background:#FF6B00;color:#fff" onclick="addFood()">+ سجل الاكلة</button>
-<div class="chips"><span class="chip">350 بسبوسة</span><span class="chip">285 بيضه</span><span class="chip">550 برجر</span><span class="chip">250 فراخ</span></div>
-</div>
-
-<div class="ai-box"><h3>AI Coach</h3><p>خطة على حسب وزنك</p><button onclick="showTab('ai')">Ask AI Coach →</button></div>
-<div class="food-box"><b>Food Calories</b><br><span>سجل اكلك</span></div>
-
-<div class="card"><h3>📝 نزل بوست - كل الناس هتشوفه</h3><textarea id="postText" placeholder="اكتب حاجة تحفز الناس..."></textarea><input id="postImg" placeholder="لينك صورة (اختياري)"><button onclick="addPost()">نشر 📤</button></div>
+<div class="top"><div class="flex"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #FF6B00"><div><small style="color:#aaa">Good Morning 👋</small><h2 id="helloName">Yassin</h2></div></div><button class="iconbtn">🔔</button></div>
+<div class="hero"><div><b>🏋️ LIFE GYM</b><h2>Your Fitness<br>Journey Starts</h2><p>Push limits. Stay consistent.</p><button onclick="showTab('ai')">Start Workout →</button></div><div style="font-size:80px">🏋️</div></div>
+<div class="stats"><div class="stat">🔥<br><b id="kcalVal">420</b><br><small>Kcal Burned</small></div><div class="stat">👟<br><b id="stepsVal">7540</b><br><small>Steps of 10,000</small><br><button class="small" style="background:#FF6B00;color:#fff" onclick="addStep()">1000+</button></div><div class="stat">💧<br><b id="waterVal">1.2L</b><br><small>Water of 3L</small><br><button class="small" style="background:#2196F3;color:#fff" onclick="addWater()">+ كوب</button></div></div>
+<div class="ai"><div><h3>AI Coach</h3><p>Get your personalized workout & meal plan in seconds.</p><button onclick="showTab('ai')">Ask AI Coach →</button></div><div style="font-size:50px">🤖</div></div>
+<div class="food"><div><h3>Food Calories</h3><p>Track your meals & stay on target.</p><button onclick="addFoodPrompt()">Log Food →</button></div><div style="text-align:center">🥗<br><small>Today: <span id="todayCal">1850</span> / 2500 kcal</small></div></div>
+<div class="card"><h3>📝 نزل بوست - كل الناس هتشوفه</h3><textarea id="postText" placeholder="اكتب حاجة تحفز الناس..."></textarea><input id="postImg" placeholder="لينك صورة (اختياري)"><button class="bigbtn" onclick="addPost()">نشر 📤</button></div>
 <div class="card"><h3>🔥 البوستات</h3><div id="posts"></div></div>
-
-<div class="card"><h3>💪 Membership Plans</h3></div>
-<div class="plans"><div class="plan"><b>Month 1</b><br>EGP 1500</div><div class="plan"><b>Months 3</b><br>EGP 4000</div></div><br>
-<div class="plans"><div class="plan"><b>Months 6</b><br>EGP 6500</div><div class="plan"><b>Year 1</b><br>EGP 9000</div></div>
-<div class="card"><h3>📸 نزل ستوري</h3><input type="file"><button style="background:#FF6B00;color:#fff;margin-top:8px">+ نزل ستوري</button></div>
+<div style="padding:0 12px;display:flex;justify-content:space-between"><h3>Membership Plans</h3><span style="color:#FF6B00">View All ›</span></div>
+<div class="plans"><div class="plan pop"><span>📅 1 Month <b style="color:#FF6B00">POPULAR</b></span><h2>1500 <small>EGP</small></h2><small>✓ Full Access</small></div><div class="plan"><span>📅 3 Months</span><h2>4000 EGP</h2><small style="color:#4CAF50">• Save 11%</small></div><div class="plan"><span>👑 6 Months</span><h2>6500 EGP</h2><small style="color:#4CAF50">• Save 28%</small></div><div class="plan"><span>👑 1 Year</span><h2>9000 EGP</h2><small style="color:#4CAF50">• Save 50%</small></div></div>
+<div class="wa"><span>🟢 Chat on WhatsApp<br><small>01033555265</small></span><span>›</span></div>
 </div>
 
-<!-- AI -->
+<!-- AI COACH -->
 <div id="tab-ai" class="hidden">
-<div class="card"><h3>🤖 AI Coach</h3><p>وزنك <b id="aiWeight">75</b> - هدفك <b id="aiGoal">اخس</b></p><p style="background:#222;padding:10px;border-radius:10px;margin-top:8px">💡 نصيحة اليوم: اشرب 3 لتر مياه - اتمرن 45 دقيقة - كل بروتين في كل وجبة - نام 7 ساعات. سعراتك اليوم: <b id="aiCal">1650</b> سعرة.</p><input id="aiQ" placeholder="اسأل الكوتش..."><button onclick="askAI()">اسأل</button><div id="aiAns" style="margin-top:10px"></div></div>
+<div class="top"><div class="logo">LIFE<span><br>GYM</span></div><h2>AI Coach 🤖</h2><button class="iconbtn">🔔</button></div>
+<div class="card"><div class="flex"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>Evening, <span id="aiName">Yassin</span></b><br><small style="color:#aaa">Your coach is ready.</small></div><div style="margin-left:auto">🔥 Level 12</div></div></div>
+<div class="card"><div class="flex"><div style="font-size:48px">⏱️<br><b id="timerVal">60</b><br><small>seconds</small></div><div><h3>⏱️ Rest Timer</h3><small style="color:#aaa">Between sets • Push Day</small><br><small>60s Rest | Set 3/4 | Bench Press</small><br><button class="bigbtn" style="width:auto;margin-top:8px" onclick="startTimer()">▶ Start</button></div></div></div>
+<div class="card" style="border:1px solid #FF6B00"><h3 style="color:#FF6B00">💡 AI TIP</h3><b>Focus on your weakest muscle</b><p style="color:#aaa;font-size:13px">Your rear delts score is the lowest this week. Add face pulls and reverse flyes today to balance your shoulders.</p><span style="color:#FF6B00">View plan ›</span></div>
+<div class="card"><h3>Player Comparison</h3><small style="color:#aaa">Muscle balance vs training partner</small><div class="flex" style="justify-content:space-around;text-align:center;margin:12px 0"><div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #FF6B00"><br><b>Player 1</b><br><small style="color:#FF6B00">You</small></div><h1>VS</h1><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #444"><br><b>Player 2</b><br><small>Marcus</small></div></div><button class="bigbtn">📊 Compare</button></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>Muscle Scores</h3><span style="color:#FF6B00">This week ›</span></div>
+<div style="margin-top:10px">Chest <div class="flex"><div class="bar"><i style="width:86%"></i></div><b>86%</b><small style="color:#4CAF50">↑ +4%</small></div></div>
+<div>Back <div class="flex"><div class="bar"><i style="width:78%"></i></div><b>78%</b><small style="color:#4CAF50">↑ +2%</small></div></div>
+<div>Legs <div class="flex"><div class="bar"><i style="width:72%"></i></div><b>72%</b><small style="color:#f00">-1%</small></div></div>
+<div>Rear Delts <span style="background:#333;padding:2px 6px;border-radius:8px;font-size:11px">Weakest</span><div class="flex"><div class="bar"><i style="width:54%"></i></div><b>54%</b><small style="color:#f00">↓ -3%</small></div></div>
+<div>Arms <div class="flex"><div class="bar"><i style="width:81%"></i></div><b>81%</b><small style="color:#4CAF50">↑ +5%</small></div></div>
+<input id="aiQ" placeholder="اسأل الكوتش..."><button class="bigbtn" onclick="askAI()">اسأل AI</button><div id="aiAns" style="margin-top:10px"></div>
+</div>
 </div>
 
 <!-- CHATS -->
 <div id="tab-chat" class="hidden">
-<div class="card"><h3>💬 الشات الجماعي <span class="badge" id="onlineCount">متصل</span></h3><p style="color:#aaa;font-size:13px">اللي تكتبه هنا كل الناس هتشوفه فورا</p><div id="chatBox"></div><div class="flex"><input id="chatText" placeholder="اكتب رسالة..."><button class="small" onclick="sendChat()">ارسال</button></div></div>
-<div class="card"><h3>👥 الاعضاء</h3><div id="members"></div></div>
-<div class="card"><h3>👤 اللي بتتابعهم</h3><div id="followingList"></div></div>
+<div style="padding:14px"><h1 style="font-size:36px">Chats</h1><p style="color:#aaa">Stay connected with your LIFE GYM community</p></div>
+<div class="card" style="border:2px solid #7CFF00"><div class="flex"><div style="width:60px;height:60px;background:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900">LIFE<br>GYM</div><div><h2>LIFE GYM Group</h2><small style="color:#aaa"><span id="grpCount">128</span> members • 12 coaches online 🟢</small></div><span style="background:#7CFF00;color:#000;padding:4px 8px;border-radius:8px;font-weight:800;margin-left:auto">GROUP 👥</span></div><hr style="border-color:#222;margin:12px 0"><p>💬 Group chat only — <b style="color:#7CFF00">one message per member</b>, coaches unlimited.</p><p style="margin-top:8px;color:#aaa">👤 Share progress, ask questions & support each other</p><p style="color:#aaa">📊 Coaches reply & guide you daily</p><button class="greenbtn" style="margin-top:12px" onclick="document.getElementById('chatArea').scrollIntoView()">Open Group Chat ›</button><p style="text-align:center;color:#aaa;font-size:12px;margin-top:8px">Tap to view messages & join the conversation ›</p></div>
+<div class="card"><h3>🔒 No Private Chat <span style="background:#333;padding:4px 8px;border-radius:8px;font-size:11px">🔒 LOCKED</span></h3><p style="color:#aaa;font-size:13px">Private messaging is disabled to keep the community safe, focused and respectful. All conversations happen here in the group.</p><p style="margin-top:10px;color:#888">RECENT ACTIVITY</p><div class="flex"><div style="background:#1c1c1c;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">MC</div><div><b>Coach Mike ✅</b><br><small style="color:#aaa">Welcome team! Check today's WOD 💪</small></div><span style="margin-left:auto;color:#aaa">2m <span style="background:#FF6B00;color:#fff;padding:2px 7px;border-radius:50%">3</span></span></div></div>
+<div class="card" id="chatArea"><h3>💬 الشات الجماعي - الكل شايفه</h3><div id="chatBox" style="height:300px;overflow-y:auto"></div><div class="flex"><input id="chatText" placeholder="اكتب رسالة..."><button class="small" style="background:#7CFF00;color:#000;padding:12px;font-weight:800" onclick="sendChat()">ارسال</button></div></div>
 </div>
 
 <!-- PROFILE -->
 <div id="tab-profile" class="hidden">
-<div class="card"><h3>👤 بروفايلي</h3><p>الاسم: <b id="pName"></b></p><p>الهدف: <b id="pGoal"></b></p><p>بوستاتي: <b id="pPosts">0</b></p><p>السعرات اللي كلتها: <b id="pEat">0</b></p><button onclick="logout()" style="background:#ff4444;color:#fff">خروج</button></div>
+<div class="top"><div class="logo">LIFE<span><br>GYM</span></div><div class="flex"><button class="iconbtn">⚙️</button><button class="iconbtn">•••</button></div></div>
+<div class="card" style="border:none"><div class="flex"><img id="profilePic" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400" class="avatar"><div><h1><span id="pName">Yassin</span> <span style="color:#2196F3">✓</span></h1><p style="color:#aaa">🏋️ Athlete • Member since 2023</p><p style="color:#aaa" id="pCity">Dubai, UAE</p><p style="background:#2a1500;color:#FF8A00;padding:4px 10px;border-radius:20px;display:inline-block;font-size:13px">⚡ Level 12 • Beast Mode</p></div></div>
+<div class="flex" style="justify-content:space-around;text-align:center;margin-top:14px"><div><h2 id="followCount">248</h2><small style="color:#aaa">Following</small></div><div><h2>12.4K</h2><small style="color:#aaa">Followers</small></div><div><h2 id="pPosts">36</h2><small style="color:#aaa">Posts</small></div></div>
+<div class="flex" style="margin-top:14px"><button class="bigbtn" onclick="editProfile()">✏️ Edit Profile</button><button class="iconbtn" onclick="showTab('chat')">👤+</button><button class="iconbtn" onclick="shareApp()">↗️</button></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>📊 Muscle Progress</h3><span style="color:#FF6B00">View All ›</span></div>
+<div style="margin-top:10px">Chest <div class="flex"><div class="bar"><i style="width:78%"></i></div><b style="color:#FF8A00">78%</b></div></div>
+<div>Arms <div class="flex"><div class="bar"><i style="width:84%"></i></div><b style="color:#FF8A00">84%</b></div></div>
+<div>Back <div class="flex"><div class="bar"><i style="width:65%"></i></div><b style="color:#FF8A00">65%</b></div></div>
+<div>Legs <div class="flex"><div class="bar"><i style="width:58%"></i></div><b style="color:#FF8A00">58%</b></div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>Progress Photos</h3><span style="color:#FF6B00">See All ›</span></div><div class="grid3" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=400"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><h3>Members</h3><span style="color:#FF6B00">See All ›</span></div><div id="members"></div><div id="followingList" style="margin-top:8px;color:#aaa"></div>
+<button class="small" style="background:#ff4444;color:#fff;width:100%;margin-top:12px" onclick="logout()">خروج</button></div>
 </div>
+
 </div>
 
 <div class="tabs" id="bottomTabs" style="display:none">
@@ -103,30 +106,28 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getDatabase,ref,push,set,onValue,update,remove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const firebaseConfig={apiKey:"AIzaSyCzXZFsYEd3QHB2sj1VrqmM_rZD_cXBePs",authDomain:"life-gym-dc982.firebaseapp.com",projectId:"life-gym-dc982",storageBucket:"life-gym-dc982.firebasestorage.app",messagingSenderId:"245365363526",appId:"1:245365363526:web:de5f58010c60c2c554cb47",databaseURL:"https://life-gym-dc982-default-rtdb.firebaseio.com"};
 const app=initializeApp(firebaseConfig); const db=getDatabase(app);
-let me=localStorage.getItem("life_gym_name")||""; let myGoal=localStorage.getItem("life_gym_goal")||"75 كجم - عايز اخس";
+let me=localStorage.getItem("life_gym_name")||""; let myGoal=localStorage.getItem("life_gym_goal")||"اخس"; let myCity=localStorage.getItem("life_gym_city")||"Dubai, UAE";
 let myFollowing=JSON.parse(localStorage.getItem("life_gym_following")||"[]");
-let allUsers={}, allPosts={}, water=0, eaten=0;
-let weight=75; const m=String(myGoal).match(/(\d+)/); if(m) weight=parseInt(m[1]);
-function calcCal(){ return weight*22; }
+let allUsers={}, allPosts={}, water=1.2, steps=7540, eaten=1850, timer=60, timerInt=null;
 if(me) afterLogin();
-window.login=()=>{ const n=document.getElementById("myName").value.trim(); const g=document.getElementById("myGoal").value.trim(); if(!n) return alert("اكتب اسمك"); me=n; myGoal=g||myGoal; localStorage.setItem("life_gym_name",me); localStorage.setItem("life_gym_goal",myGoal); const wm=String(myGoal).match(/(\d+)/); if(wm) weight=parseInt(wm[1]); afterLogin(); };
-function afterLogin(){ document.getElementById("loginCard").classList.add("hidden"); document.getElementById("app").classList.remove("hidden"); document.getElementById("bottomTabs").style.display="flex"; document.getElementById("helloName").innerText=me; document.getElementById("pName").innerText=me; document.getElementById("pGoal").innerText=myGoal; document.getElementById("weightTxt").innerText=weight; document.getElementById("goalTxt").innerText=myGoal; document.getElementById("aiWeight").innerText=weight; document.getElementById("aiGoal").innerText=myGoal; document.getElementById("aiCal").innerText=calcCal(); document.getElementById("needCal").innerText=calcCal(); document.getElementById("leftCal").innerText=calcCal(); set(ref(db,"users/"+me.replace(/[^a-zA-Z0-9_ا-ي]/g,"_")),{name:me,goal:myGoal,lastSeen:Date.now()}); listenAll(); }
+window.login=()=>{ const n=document.getElementById("myName").value.trim(); if(!n) return alert("اكتب اسمك"); me=n; myGoal=document.getElementById("myGoal").value.trim()||myGoal; myCity=document.getElementById("myCity").value.trim()||myCity; localStorage.setItem("life_gym_name",me); localStorage.setItem("life_gym_goal",myGoal); localStorage.setItem("life_gym_city",myCity); afterLogin(); };
+function afterLogin(){ document.getElementById("loginCard").classList.add("hidden"); document.getElementById("app").classList.remove("hidden"); document.getElementById("bottomTabs").style.display="flex"; document.getElementById("helloName").innerText=me; document.getElementById("aiName").innerText=me; document.getElementById("pName").innerText=me; document.getElementById("pCity").innerText=myCity; document.getElementById("followCount").innerText=myFollowing.length; set(ref(db,"users/"+me.replace(/[^a-zA-Z0-9_ا-ي]/g,"_")),{name:me,goal:myGoal,city:myCity,lastSeen:Date.now()}); listenAll(); }
 window.logout=()=>{localStorage.clear();location.reload();};
 window.showTab=(t)=>{["home","ai","chat","profile"].forEach(x=>document.getElementById("tab-"+x).classList.add("hidden")); document.getElementById("tab-"+t).classList.remove("hidden"); document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active")); document.getElementById("btn-"+t)?.classList.add("active");};
-window.addWater=()=>{ water++; document.getElementById("waterVal").innerText=water*0.25+"L"; };
-window.addFood=()=>{ const f=document.getElementById("foodInput").value.trim(); if(!f) return; const cals={بيضة:285,بيض:285,برجر:550,فراخ:250,بسبوسة:350}; let c=cals[f]||200; eaten+=c; document.getElementById("eatCal").innerText=eaten; document.getElementById("leftCal").innerText=calcCal()-eaten; document.getElementById("pEat").innerText=eaten; document.getElementById("foodInput").value=""; alert("اتسجلت: "+f+" - "+c+" سعرة"); };
-window.askAI=()=>{ const q=document.getElementById("aiQ").value; document.getElementById("aiAns").innerHTML="<div style='background:#222;padding:10px;border-radius:10px'>🤖 عشان وزنك "+weight+" وهدفك "+myGoal+" - انصحك: 3 وجبات بروتين + 45 دقيقة تمرين + "+calcCal()+" سعرة في اليوم.</div>"; };
+window.addWater=()=>{ water+=0.25; document.getElementById("waterVal").innerText=water.toFixed(1)+"L"; };
+window.addStep=()=>{ steps+=1000; document.getElementById("stepsVal").innerText=steps; };
+window.addFoodPrompt=()=>{ const f=prompt("اكتب الاكلة"); if(!f) return; eaten+=250; document.getElementById("todayCal").innerText=eaten; alert("اتسجلت +250 سعرة"); };
+window.startTimer=()=>{ if(timerInt) return; timerInt=setInterval(()=>{ timer--; document.getElementById("timerVal").innerText=timer; if(timer<=0){clearInterval(timerInt);timerInt=null;timer=60;alert("خلص الراحة - كمل!");} },1000); };
+window.askAI=()=>{ document.getElementById("aiAns").innerHTML="<div style='background:#1c1c1c;padding:10px;border-radius:10px'>🤖 عشان هدفك "+myGoal+" - اتمرن 45 دقيقة - 3 وجبات بروتين - اشرب 3 لتر مياه.</div>"; };
+window.editProfile=()=>{ const n=prompt("اسمك الجديد",me); if(n){ me=n; localStorage.setItem("life_gym_name",me); afterLogin(); } };
+window.shareApp=()=>{ navigator.share?.({title:"LIFE GYM",url:location.href}) || alert("انسخ اللينك: "+location.href); };
 window.addPost=()=>{ const text=document.getElementById("postText").value.trim(); const img=document.getElementById("postImg").value.trim(); if(!text) return alert("اكتب حاجة"); push(ref(db,"posts"),{name:me,text,img,likes:0,time:Date.now()}); document.getElementById("postText").value=""; document.getElementById("postImg").value=""; };
-function renderPosts(){ const div=document.getElementById("posts"); div.innerHTML=""; const arr=Object.entries(allPosts).sort((a,b)=>b[1].time-a[1].time); if(!arr.length) div.innerHTML="<p style='color:#aaa'>لسه مفيش بوستات</p>"; let my=0; arr.forEach(([id,p])=>{ if(p.name===me) my++; const el=document.createElement("div"); el.className="post"; el.innerHTML=`<b>${p.name}</b> <small style="color:#aaa">${new Date(p.time).toLocaleString('ar-EG')}</small><p>${p.text}</p>${p.img?`<img src="${p.img}">`:""}<div class="flex"><button class="small" onclick="likePost('${id}',${p.likes||0})">❤️ ${p.likes||0}</button>${p.name===me?`<button class="small" style="background:#ff4444;color:#fff" onclick="delPost('${id}')">حذف</button>`:""}</div>`; div.appendChild(el); }); document.getElementById("pPosts").innerText=my; }
+function renderPosts(){ const div=document.getElementById("posts"); div.innerHTML=""; const arr=Object.entries(allPosts).sort((a,b)=>b[1].time-a[1].time); if(!arr.length) div.innerHTML="<p style='color:#aaa'>لسه مفيش بوستات</p>"; let my=0; arr.forEach(([id,p])=>{ if(p.name===me) my++; const el=document.createElement("div"); el.className="post"; el.innerHTML=`<b>${p.name}</b> <small style="color:#aaa">${new Date(p.time).toLocaleString('ar-EG')}</small><p>${p.text}</p>${p.img?`<img src="${p.img}">`:""}<div class="flex"><button class="small" style="background:#FF6B00;color:#fff" onclick="likePost('${id}',${p.likes||0})">❤️ ${p.likes||0}</button>${p.name===me?`<button class="small" style="background:#ff4444;color:#fff" onclick="delPost('${id}')">حذف</button>`:""}</div>`; div.appendChild(el); }); document.getElementById("pPosts").innerText=36+my; }
 window.likePost=(id,cur)=>update(ref(db,"posts/"+id),{likes:cur+1});
 window.delPost=(id)=>{ if(confirm("تحذف؟")) remove(ref(db,"posts/"+id)); };
-function renderMembers(){ const div=document.getElementById("members"); div.innerHTML=""; const arr=Object.values(allUsers); document.getElementById("onlineCount").innerText=arr.length+" عضو"; arr.forEach(u=>{ if(u.name===me) return; const isF=myFollowing.includes(u.name); const el=document.createElement("div"); el.className="member"; el.innerHTML=`<div><b>${u.name}</b><br><small style="color:#aaa">${u.goal||""}</small></div><button class="small" onclick="toggleFollow('${u.name}')">${isF?"الغاء":"متابعة +"}</button>`; div.appendChild(el); }); const fl=document.getElementById("followingList"); fl.innerHTML=myFollowing.length?myFollowing.map(n=>`<div class="member"><b>${n}</b><button class="small" onclick="toggleFollow('${n}')">الغاء</button></div>`).join(""):"<p style='color:#aaa'>لسه متابعتش حد</p>"; }
+function renderMembers(){ const div=document.getElementById("members"); div.innerHTML=""; const arr=Object.values(allUsers); document.getElementById("grpCount").innerText=128+arr.length; const demo=[{name:"Omar Khaled",sub:"Shared 12 workouts",img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"},{name:"Karim Adel",sub:"Shared 8 workouts",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"},{name:"Lina Samy",sub:"Shared 15 workouts",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"}]; demo.forEach(u=>{ const isF=myFollowing.includes(u.name); const el=document.createElement("div"); el.className="member"; el.innerHTML=`<div class="flex"><img src="${u.img}"><div><b>${u.name}</b><br><small style="color:#aaa">${u.sub}</small></div></div><button class="${isF?'following':'follow'}" onclick="toggleFollow('${u.name}')">${isF?'Following':'Follow'}</button>`; div.appendChild(el); }); arr.forEach(u=>{ if(u.name===me||demo.find(d=>d.name===u.name)) return; const isF=myFollowing.includes(u.name); const el=document.createElement("div"); el.className="member"; el.innerHTML=`<div class="flex"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><div><b>${u.name}</b><br><small style="color:#aaa">${u.goal||""} • ${u.city||""}</small></div></div><button class="${isF?'following':'follow'}" onclick="toggleFollow('${u.name}')">${isF?'Following':'Follow'}</button>`; div.appendChild(el); }); document.getElementById("followCount").innerText=myFollowing.length; }
 window.toggleFollow=(n)=>{ if(myFollowing.includes(n)) myFollowing=myFollowing.filter(x=>x!==n); else myFollowing.push(n); localStorage.setItem("life_gym_following",JSON.stringify(myFollowing)); renderMembers(); };
 window.sendChat=()=>{ const t=document.getElementById("chatText").value.trim(); if(!t) return; push(ref(db,"group_chat"),{name:me,text:t,time:Date.now()}); document.getElementById("chatText").value=""; };
-function listenAll(){
-onValue(ref(db,"posts"),s=>{ allPosts=s.val()||{}; renderPosts(); });
-onValue(ref(db,"users"),s=>{ allUsers=s.val()||{}; renderMembers(); });
-onValue(ref(db,"group_chat"),s=>{ const div=document.getElementById("chatBox"); div.innerHTML=""; const d=s.val()||{}; Object.values(d).sort((a,b)=>a.time-b.time).slice(-100).forEach(m=>{ const el=document.createElement("div"); el.className="msg"; el.innerHTML=`<b>${m.name}:</b> ${m.text} <small style="color:#888">${new Date(m.time).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</small>`; div.appendChild(el); }); div.scrollTop=div.scrollHeight; });
-}
+function listenAll(){ onValue(ref(db,"posts"),s=>{ allPosts=s.val()||{}; renderPosts(); }); onValue(ref(db,"users"),s=>{ allUsers=s.val()||{}; renderMembers(); }); onValue(ref(db,"group_chat"),s=>{ const div=document.getElementById("chatBox"); div.innerHTML=""; const d=s.val()||{}; Object.values(d).sort((a,b)=>a.time-b.time).slice(-100).forEach(m=>{ const el=document.createElement("div"); el.className="msg"; el.innerHTML=`<b>${m.name}:</b> ${m.text} <small style="color:#888">${new Date(m.time).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</small>`; div.appendChild(el); }); div.scrollTop=div.scrollHeight; }); }
 </script>
 </body></html>
