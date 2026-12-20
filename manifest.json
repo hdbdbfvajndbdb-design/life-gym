@@ -1,0 +1,15 @@
+{
+  "name": "LIFE GYM",
+  "short_name": "LIFE GYM",
+  "start_url": "/life-gym/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ffcc00",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
