@@ -1,4 +1,189 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Gym</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#0b0b0b;color:#fff;margin:0;padding:0 0 90px}
+header{background:#111;padding:14px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #FFD700}
+header h1{margin:0;color:#FFD700;font-size:22px}
+header p{margin:4px 0 0;color:#aaa;font-size:13px}
+.card{background:#1a1a1a;border-radius:14px;padding:12px;margin:12px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:none;background:#222;color:#fff;font-size:15px;margin:6px 0}
+button{background:#FFD700;color:#000;border:none;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer}
+button.small{padding:7px 10px;font-size:13px}
+.flex{display:flex;gap:8px;align-items:center}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:8px}
+.tabs button{flex:1;background:#222;color:#fff}.tabs button.active{background:#FFD700;color:#000}
+.post{background:#222;border-radius:12px;padding:10px;margin:10px 0}
+.post b{color:#FFD700}.post img{width:100%;border-radius:10px;margin-top:8px}
+.msg{background:#222;padding:8px;border-radius:10px;margin:6px 0}.msg b{color:#FFD700}
+.member{display:flex;justify-content:space-between;align-items:center;background:#222;padding:10px;border-radius:10px;margin:6px 0}
+.hidden{display:none}
+#chatBox{height:320px;overflow-y:auto}
+.badge{background:#FFD700;color:#000;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>💪 Life Gym</h1><p>كل الناس متوصلة ببعض - شات + بوستات + متابعة</p></header>
+
+<div id="loginCard" class="card">
+<h3>ادخل اسمك عشان تدخل التطبيق</h3>
+<input id="myName" placeholder="مثال: ياسين">
+<input id="myGoal" placeholder="هدفك؟ مثال: تخسيس / عضلات">
+<button onclick="login()">دخول التطبيق 🚀</button>
+</div>
+
+<div id="app" class="hidden">
+<div class="card"><b>اهلا <span id="helloName"></span></b> <span class="badge" id="onlineCount">متصل</span><br><small style="color:#aaa">اسمك هيظهر للناس كلها</small></div>
+
+<!-- HOME -->
+<div id="tab-home">
+<div class="card">
+<h3>📝 نزل بوست</h3>
+<textarea id="postText" placeholder="اكتب حاجة تحفز الناس..."></textarea>
+<input id="postImg" placeholder="لينك صورة (اختياري)">
+<button onclick="addPost()">نشر البوست 📤</button>
+</div>
+<div class="card"><h3>🔥 البوستات - كل الناس</h3><div id="posts"></div></div>
+</div>
+
+<!-- MEMBERS -->
+<div id="tab-members" class="hidden">
+<div class="card"><h3>👥 الاعضاء - كل اللي نزلوا التطبيق</h3><div id="members"></div></div>
+<div class="card"><h3>👤 اللي بتتابعهم</h3><div id="followingList"></div></div>
+</div>
+
+<!-- CHAT -->
+<div id="tab-chat" class="hidden">
+<div class="card"><h3>💬 الشات الجماعي - الكل شايفه</h3><div id="chatBox"></div>
+<div class="flex"><input id="chatText" placeholder="اكتب رسالة..."><button onclick="sendChat()">ارسال</button></div></div>
+</div>
+
+<!-- PROFILE -->
+<div id="tab-profile" class="hidden">
+<div class="card"><h3>👤 بروفايلي</h3><p>الاسم: <b id="pName"></b></p><p>الهدف: <b id="pGoal"></b></p><p>البوستات بتاعتي: <b id="pPosts">0</b></p><button onclick="logout()">خروج</button></div>
+</div>
+</div>
+
+<div class="tabs" id="bottomTabs" style="display:none">
+<button id="btn-home" class="active" onclick="showTab('home')">🏠 الرئيسية</button>
+<button onclick="showTab('members')">👥 الاعضاء</button>
+<button onclick="showTab('chat')">💬 الشات</button>
+<button onclick="showTab('profile')">👤 بروفايلي</button>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,push,set,onValue,update,remove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig={apiKey:"AIzaSyCzXZFsYEd3QHB2sj1VrqmM_rZD_cXBePs",authDomain:"life-gym-dc982.firebaseapp.com",projectId:"life-gym-dc982",storageBucket:"life-gym-dc982.firebasestorage.app",messagingSenderId:"245365363526",appId:"1:245365363526:web:de5f58010c60c2c554cb47",databaseURL:"https://life-gym-dc982-default-rtdb.firebaseio.com"};
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+
+let me = localStorage.getItem("life_gym_name") || "";
+let myGoal = localStorage.getItem("life_gym_goal") || "";
+let myFollowing = JSON.parse(localStorage.getItem("life_gym_following")||"[]");
+let allUsers={}, allPosts={};
+
+if(me){ afterLogin(); }
+
+window.login=()=>{
+  const n=document.getElementById("myName").value.trim();
+  const g=document.getElementById("myGoal").value.trim();
+  if(!n) return alert("اكتب اسمك");
+  me=n; myGoal=g||"عضلات";
+  localStorage.setItem("life_gym_name",me); localStorage.setItem("life_gym_goal",myGoal);
+  set(ref(db,"users/"+me.replace(/[^a-zA-Z0-9_ا-ي]/g,"_")),{name:me,goal:myGoal,lastSeen:Date.now()});
+  afterLogin();
+};
+function afterLogin(){
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("bottomTabs").style.display="flex";
+  document.getElementById("helloName").innerText=me;
+  document.getElementById("pName").innerText=me;
+  document.getElementById("pGoal").innerText=myGoal;
+  set(ref(db,"users/"+me.replace(/[^a-zA-Z0-9_ا-ي]/g,"_")),{name:me,goal:myGoal,lastSeen:Date.now()});
+  listenAll();
+}
+window.logout=()=>{localStorage.clear();location.reload();}
+window.showTab=(t)=>{
+  ["home","members","chat","profile"].forEach(x=>document.getElementById("tab-"+x).classList.add("hidden"));
+  document.getElementById("tab-"+t).classList.remove("hidden");
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("btn-"+t)?.classList.add("active");
+};
+
+// POSTS
+window.addPost=()=>{
+  const text=document.getElementById("postText").value.trim();
+  const img=document.getElementById("postImg").value.trim();
+  if(!text) return alert("اكتب حاجة");
+  push(ref(db,"posts"),{name:me,text,img,likes:0,time:Date.now()});
+  document.getElementById("postText").value=""; document.getElementById("postImg").value="";
+  alert("اتنشر ✅ كل الناس هتشوفه");
+};
+function renderPosts(){
+  const div=document.getElementById("posts"); div.innerHTML="";
+  const arr=Object.entries(allPosts).sort((a,b)=>b[1].time-a[1].time);
+  if(!arr.length) div.innerHTML="<p style='color:#aaa'>لسه مفيش بوستات - كن اول واحد ينشر</p>";
+  let myCount=0;
+  arr.forEach(([id,p])=>{
+    if(p.name===me) myCount++;
+    const el=document.createElement("div"); el.className="post";
+    el.innerHTML=`<b>${p.name}</b> <small style="color:#aaa">${new Date(p.time).toLocaleString('ar-EG')}</small><p>${p.text}</p>${p.img?`<img src="${p.img}">`:""}<div class="flex"><button class="small" onclick="likePost('${id}',${p.likes||0})">❤️ ${p.likes||0}</button>${p.name===me?`<button class="small" style="background:#ff5555;color:#fff" onclick="delPost('${id}')">حذف</button>`:""}</div>`;
+    div.appendChild(el);
+  });
+  document.getElementById("pPosts").innerText=myCount;
+}
+window.likePost=(id,cur)=>{ update(ref(db,"posts/"+id),{likes:cur+1}); };
+window.delPost=(id)=>{ if(confirm("تحذف البوست؟")) remove(ref(db,"posts/"+id)); };
+
+// MEMBERS + FOLLOW
+function renderMembers(){
+  const div=document.getElementById("members"); div.innerHTML="";
+  const arr=Object.values(allUsers);
+  document.getElementById("onlineCount").innerText=arr.length+" عضو";
+  arr.forEach(u=>{
+    if(u.name===me) return;
+    const isF=myFollowing.includes(u.name);
+    const el=document.createElement("div"); el.className="member";
+    el.innerHTML=`<div><b>${u.name}</b><br><small style="color:#aaa">${u.goal||""}</small></div><button class="small" onclick="toggleFollow('${u.name}')">${isF?"الغاء متابعة":"متابعة +"}</button>`;
+    div.appendChild(el);
+  });
+  const fl=document.getElementById("followingList"); fl.innerHTML=myFollowing.length?myFollowing.map(n=>`<div class="member"><b>${n}</b><button class="small" onclick="toggleFollow('${n}')">الغاء</button></div>`).join(""):"<p style='color:#aaa'>لسه متابعتش حد</p>";
+}
+window.toggleFollow=(name)=>{
+  if(myFollowing.includes(name)) myFollowing=myFollowing.filter(x=>x!==name);
+  else myFollowing.push(name);
+  localStorage.setItem("life_gym_following",JSON.stringify(myFollowing));
+  renderMembers();
+};
+
+// CHAT
+window.sendChat=()=>{
+  const t=document.getElementById("chatText").value.trim();
+  if(!t) return;
+  push(ref(db,"group_chat"),{name:me,text:t,time:Date.now()});
+  document.getElementById("chatText").value="";
+};
+function listenAll(){
+  onValue(ref(db,"posts"),s=>{ allPosts=s.val()||{}; renderPosts(); });
+  onValue(ref(db,"users"),s=>{ allUsers=s.val()||{}; renderMembers(); });
+  onValue(ref(db,"group_chat"),s=>{
+    const div=document.getElementById("chatBox"); div.innerHTML="";
+    const data=s.val()||{};
+    Object.values(data).sort((a,b)=>a.time-b.time).slice(-100).forEach(m=>{
+      const d=document.createElement("div"); d.className="msg";
+      d.innerHTML=`<b>${m.name}:</b> ${m.text} <small style="color:#888">${new Date(m.time).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</small>`;
+      div.appendChild(d);
+    });
+    div.scrollTop=div.scrollHeight;
+  });
+}
+</script>
+</body></html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIFE GYM</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
@@ -62,29 +247,4 @@ let FOODS={'بسبوسة':350,'بسبوسه':350,'بيتزا':285,'برجر':550
 let DB=JSON.parse(localStorage.getItem('gym_final2')||'{"kcal":0,"steps":0,"water":0,"food":0,"following":[],"followers":0,"photos":[],"foodLog":[],"profile":{"name":"Yassin","bio":"🏋️ بحب الجيم 💪","loc":"📍 القاهرة","weight":75,"goal":"عايز اخس"}}');
 function calcTarget(){let w=DB.profile.weight||75;let g=DB.profile.goal||'عايز اخس';if(g.includes('اخس'))return Math.round(w*22);if(g.includes('عضل'))return Math.round(w*32);return Math.round(w*28);}
 function saveDB(){localStorage.setItem('gym_final2',JSON.stringify(DB));renderReal();}
-function renderReal(){let target=calcTarget();document.getElementById('kcal').innerText=DB.kcal;document.getElementById('steps').innerText=DB.steps;document.getElementById('water').innerText=(DB.water*0.25).toFixed(2)+'L';document.getElementById('weightTxt').innerText=DB.profile.weight;document.getElementById('goalTxt').innerText=DB.profile.goal;document.getElementById('targetTxt').innerText=target;document.getElementById('eatenTxt').innerText=DB.food;document.getElementById('leftTxt').innerText=Math.max(target-DB.food,0);document.getElementById('followingCount').innerText=DB.following.length;document.getElementById('followersCount').innerText=DB.followers;document.getElementById('postsCount').innerText=DB.photos.length;document.getElementById('photoCountTxt').innerText=DB.photos.length+' صورة';document.querySelectorAll('.userName').forEach(e=>e.innerText=DB.profile.name);document.getElementById('homeName').innerText=DB.profile.name;document.getElementById('profileBioTxt').innerText=DB.profile.bio;document.getElementById('profileLocTxt').innerText=DB.profile.loc;document.getElementById('pName').value=DB.profile.name;document.getElementById('pBio').value=DB.profile.bio;document.getElementById('pLoc').value=DB.profile.loc;document.getElementById('pWeight').value=DB.profile.weight;document.getElementById('pGoal').value=DB.profile.goal;let g=document.getElementById('progressGrid');g.innerHTML='';DB.photos.forEach((p,i)=>{g.innerHTML+='<div style="position:relative"><img src="'+p+'"><button onclick="delPhoto('+i+')" style="position:absolute;top:4px;right:4px;background:red;color:#fff;border:none;border-radius:50%;width:24px;height:24px">✖</button></div>'});document.getElementById('noPhotos').style.display=DB.photos.length?'none':'block';let fl=document.getElementById('foodList');fl.innerHTML=DB.foodLog.length?DB.foodLog.map(f=>'<div style="background:#222;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between"><span>🍽️ '+f.name+'</span><b>'+f.cal+' كالوري</b></div>').join(''):'<p style="color:#888;text-align:center">لسه ماكلتش حاجة</p>';}
-function compress(imgSrc,cb){let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let max=600;let w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.6));};img.src=imgSrc;}
-function readFile(f,cb){let r=new FileReader();r.onload=()=>compress(r.result,cb);r.readAsDataURL(f);}
-function findFood(q){for(let k in FOODS){if(q.includes(k))return{name:k,cal:FOODS[k]};}return null;}
-function addFoodByName(name){let f=findFood(name.toLowerCase());if(!f){let cal=prompt('سعرات '+name+' كام؟');if(!cal)return null;f={name:name,cal:parseInt(cal)};}DB.food+=f.cal;DB.foodLog.unshift(f);saveDB();return f;}
-function addFoodFromText(){let v=document.getElementById('foodInput').value.trim();if(!v)return alert('اكتب اكلت ايه');let f=addFoodByName(v);document.getElementById('foodInput').value='';if(f)alert('✅ '+f.name+' = '+f.cal+' - فاضلك '+(calcTarget()-DB.food));}
-function quickFood(n){let f=addFoodByName(n);if(f)alert('✅ '+f.name+' = '+f.cal+' - فاضلك '+(calcTarget()-DB.food));}
-function addSteps(){DB.steps+=1000;DB.kcal+=40;saveDB();}
-function addWater(){DB.water+=1;saveDB();}
-function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('nav div').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0);}
-let t=null,sec=60;function startTimer(){if(t)return;let b=document.getElementById('timerBtn');b.innerText='⏸ Pause';t=setInterval(()=>{sec--;document.getElementById('timerNum').innerText=sec;if(sec<=0){clearInterval(t);t=null;sec=60;document.getElementById('timerNum').innerText=60;b.innerText='▶ Start';DB.kcal+=50;saveDB();alert('خلصت الراحة! +50 كالوري 🔥');}},1000);}
-function askAI(q){document.getElementById('aiInput').value=q;sendAI();}
-function sendAI(){let i=document.getElementById('aiInput');let q=i.value.trim();if(!q)return;let b=document.getElementById('aiChat');b.innerHTML+='<div class="msg me">'+q+'</div>';i.value='';b.scrollTop=9999;setTimeout(()=>{b.innerHTML+='<div class="msg">'+aiReply(q)+'</div>';b.scrollTop=9999;},500);}
-function aiReply(q){let low=q.toLowerCase();let m=low.match(/\d+/);if(low.includes('وزني')||low.includes('وزن')){if(m){DB.profile.weight=parseInt(m[0]);saveDB();return 'تمام ✅ سجلت وزنك '+m[0]+' كجم - الـ AI حسبلك هدفك: '+calcTarget()+' كالوري في اليوم على حسب وزنك وهدفك '+DB.profile.goal;}}if(low.includes('اكلت')||low.includes('كلت')){let f=findFood(low);if(f){DB.food+=f.cal;DB.foodLog.unshift(f);saveDB();return 'تمام ✅ سجلت '+f.name+' = '+f.cal+' كالوري. وزنك '+DB.profile.weight+' - هدفك '+calcTarget()+' - كلت '+DB.food+' - فاضلك '+(calcTarget()-DB.food)+' كالوري.';}return 'اكلت ايه؟ مثال: اكلت بسبوسة';}if(low.includes('اخس'))return 'وزنك '+DB.profile.weight+' - عشان تخس هدفك '+calcTarget()+' كالوري (وزنك × 22). امنع سكر وبيبسي واتمرن 4 مرات.';if(low.includes('عضل'))return 'وزنك '+DB.profile.weight+' - عشان عضل هدفك '+calcTarget()+' كالوري (وزنك × 32). كل بروتين '+(DB.profile.weight*2)+' جرام في اليوم.';if(low.includes('اكل'))return 'انت كلت '+DB.food+' وفاضلك '+(calcTarget()-DB.food)+' من هدفك '+calcTarget()+'. اكتب "اكلت بسبوسة" وهسجلها.';return 'فهمتك: "'+q+'" - اكتب "وزني 80" او "اكلت بسبوسة" وهحسبلك صح.';}
-function openGroup(){document.getElementById('groupBox').style.display='block';}
-function sendGroup(){let i=document.getElementById('groupInput');if(!i.value)return;let b=document.getElementById('groupMsgs');b.innerHTML+='<div class="msg me">انت: '+i.value+'</div>';let txt=i.value;i.value='';setTimeout(()=>{b.innerHTML+='<div class="msg"><b>Coach Mike ✅</b><br>عاش 💪 "'+txt+'"</div>';},800);}
-function editProfile(){let e=document.getElementById('editBox');e.style.display=e.style.display=='none'?'block':'none';}
-function changePic(ev){let f=ev.target.files[0];if(!f)return;readFile(f,(url)=>{document.getElementById('profileImg').src=url;document.getElementById('homeAva').src=url;localStorage.setItem('pic2',url);});}
-function saveProfile(){DB.profile.name=document.getElementById('pName').value||'Yassin';DB.profile.bio=document.getElementById('pBio').value||DB.profile.bio;DB.profile.loc=document.getElementById('pLoc').value||DB.profile.loc;let w=parseInt(document.getElementById('pWeight').value);if(w)DB.profile.weight=w;DB.profile.goal=document.getElementById('pGoal').value;DB.food=0;DB.foodLog=[];saveDB();alert('اتحفظ ✅ - الـ AI حسب سعراتك: '+calcTarget()+' على حسب وزنك '+DB.profile.weight);}
-function toggleFollow(btn,name){if(btn.classList.contains('on')){btn.classList.remove('on');btn.innerText='Follow';DB.following=DB.following.filter(x=>x!==name);}else{btn.classList.add('on');btn.innerText='Following';DB.following.push(name);}saveDB();}
-function addProgressPhoto(){let f=document.getElementById('progressInput').files[0];if(!f)return alert('اختار صورة');readFile(f,(url)=>{DB.photos.unshift(url);saveDB();alert('نزلت ✅ - بقت '+DB.photos.length+' بوست');});}
-function delPhoto(i){if(confirm('تمسحها؟')){DB.photos.splice(i,1);saveDB();}}
-function addStory(){let txt=document.getElementById('storyText').value||'تمرينة 🔥';let f=document.getElementById('storyImg').files[0];if(!f)return alert('اختار صورة');readFile(f,(url)=>{let d=document.createElement('div');d.innerHTML='<img src="'+url+'" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #ff5a00"><br><small>'+txt+'</small>';d.onclick=()=>{window.open(url)};document.getElementById('stories').appendChild(d);alert('الستوري نزل ✅');});}
-let saved=localStorage.getItem('pic2');if(saved){document.getElementById('profileImg').src=saved;document.getElementById('homeAva').src=saved;}
-renderReal();
-</script></body></html>
+function renderReal(){let target=calcTarget();document.getElementById('kcal').innerText=DB.kcal;document.getElementById('steps').innerText=DB.steps;document.getElementById('water').innerText=(DB.water*0.25).toFixed(2)+'L';document.getElementById('weightTxt').innerText=DB.profile.weight;document.getElementById('goalTxt').innerText=DB.profile.goal;document.getElementById('targetTxt').innerText=target;document.getElementById('eatenTxt').innerText=DB.food;document.getElementById('leftTxt').innerText=Math.max(target-DB.food,0);document.getElementById('followingCount').innerText=DB.following.length;document.getElementById('followersCount').innerText=DB.followers;document.getElementById('postsCount').innerText=DB.photos.length;document.getElementById('photoCountTxt').innerText=DB.photos.length+' صورة';document.querySelectorAll('.userName').forEach(e=>e.innerText=DB.profile.name);document.getElementById('homeName').innerText=DB.profile.name;document.getElementById('profileBioTxt').innerText=DB.profile.bio;document.getElementById('profileLocTxt').innerText=DB.profile.loc;document.getElementById('pName').value=DB.profile.n
